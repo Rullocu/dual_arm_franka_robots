@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!--This file was copied from the panda_moveit_config package. However, it uses $(arg arm_id) instead of "panda". -->
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="single_panda">
+  <xacro:arg name="arm_id" default="robot" />
+  <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
+  <!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->
+  <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
+  <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
+  <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
+  <group name="$(arg arm_id)">
+      <joint name="$(arg arm_id)_joint1"/>
+      <joint name="$(arg arm_id)_joint2"/>
+      <joint name="$(arg arm_id)_joint3"/>
+      <joint name="$(arg arm_id)_joint4"/>
+      <joint name="$(arg arm_id)_joint5"/>
+      <joint name="$(arg arm_id)_joint6"/>
+      <joint name="$(arg arm_id)_joint7"/>
+      <joint name="$(arg arm_id)_joint8"/>
+  </group>
+  <group name="hand">
+      <link name="$(arg arm_id)_hand"/>
+      <link name="$(arg arm_id)_leftfinger"/>
+      <link name="$(arg arm_id)_rightfinger"/>
+  </group>
+  <group_state name="home" group="$(arg arm_id)">
+      <joint name="$(arg arm_id)_joint1" value="0"/>
+      <joint name="$(arg arm_id)_joint2" value="0"/>
+      <joint name="$(arg arm_id)_joint3" value="0"/>
+      <joint name="$(arg arm_id)_joint4" value="-1.7359"/>
+      <joint name="$(arg arm_id)_joint5" value="0"/>
+      <joint name="$(arg arm_id)_joint6" value="1.6071"/>
+      <joint name="$(arg arm_id)_joint7" value="0"/>
+  </group_state>
+  <!--END EFFECTOR: Purpose: Represent information about an end effector.-->
+  <end_effector name="hand" parent_link="$(arg arm_id)_link8" group="hand" parent_group="$(arg arm_id)" />
+  <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+  <disable_collisions link1="$(arg arm_id)_hand" link2="$(arg arm_id)_link4" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_hand" link2="$(arg arm_id)_link6" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_hand" link2="$(arg arm_id)_link7" reason="Default" />
+  <disable_collisions link1="$(arg arm_id)_hand" link2="$(arg arm_id)_link8" reason="Adjacent" />
+  <disable_collisions link1="$(arg arm_id)_leftfinger" link2="$(arg arm_id)_link4" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_leftfinger" link2="$(arg arm_id)_link6" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_leftfinger" link2="$(arg arm_id)_link7" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_leftfinger" link2="$(arg arm_id)_link8" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link4" link2="$(arg arm_id)_rightfinger" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link6" link2="$(arg arm_id)_rightfinger" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link7" link2="$(arg arm_id)_rightfinger" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link8" link2="$(arg arm_id)_rightfinger" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link0" link2="$(arg arm_id)_link1" reason="Adjacent" />
+  <disable_collisions link1="$(arg arm_id)_link0" link2="$(arg arm_id)_link2" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link0" link2="$(arg arm_id)_link3" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link0" link2="$(arg arm_id)_link4" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link1" link2="$(arg arm_id)_link2" reason="Adjacent" />
+  <disable_collisions link1="$(arg arm_id)_link1" link2="$(arg arm_id)_link3" reason="Default" />
+  <disable_collisions link1="$(arg arm_id)_link1" link2="$(arg arm_id)_link4" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link2" link2="$(arg arm_id)_link3" reason="Adjacent" />
+  <disable_collisions link1="$(arg arm_id)_link2" link2="$(arg arm_id)_link4" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link3" link2="$(arg arm_id)_link4" reason="Adjacent" />
+  <disable_collisions link1="$(arg arm_id)_link3" link2="$(arg arm_id)_link6" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link4" link2="$(arg arm_id)_link5" reason="Adjacent" />
+  <disable_collisions link1="$(arg arm_id)_link4" link2="$(arg arm_id)_link6" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link4" link2="$(arg arm_id)_link7" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link4" link2="$(arg arm_id)_link8" reason="Never" />
+  <disable_collisions link1="$(arg arm_id)_link5" link2="$(arg arm_id)_link6" reason="Adjacent" />
+  <disable_collisions link1="$(arg arm_id)_link6" link2="$(arg arm_id)_link7" reason="Adjacent" />
+  <disable_collisions link1="$(arg arm_id)_link6" link2="$(arg arm_id)_link8" reason="Default" />
+  <disable_collisions link1="$(arg arm_id)_link7" link2="$(arg arm_id)_link8" reason="Adjacent" />
+  <!-- Finger Collision Update -->
+  <disable_collisions link1="$(arg arm_id)_leftfinger" link2="$(arg arm_id)_hand" reason="Adjacent" />
+  <disable_collisions link1="$(arg arm_id)_rightfinger" link2="$(arg arm_id)_hand" reason="Adjacent" />
+</robot>

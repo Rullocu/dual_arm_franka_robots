@@ -1,0 +1,98 @@
+# This file defines parameters for the dual_arm package that have to be loaded to the ROS parameter server
+# before starting the nodes. For the documentation of the individual variables please refer to the corresponding
+# variable in the M2A::DualArm::PlannerConfig.hpp.
+
+planner_config:
+  # Path Planner:
+  #   0 = NONE,
+  #   1 = PTP_PLANNER_DJS
+  #   2 = MOVEIT_PLANNER_DJS
+  #   3 = MOVEIT_PLANNER_CJS
+  #   4 = PTP_PLANNER_DTS
+  #   5 = RRT_DJS
+  #   6 = RRTstar_DJS
+  #   7 = PTP_PLANNER_CJS
+  #   8 = RRT_CJS
+  #   9 = RRTstar_CJS
+  #   10 = RRTconnect_DJS
+  #   11 = RRTconnect_CJS
+  # Trajectory Planner:
+  #   0 = NONE
+  #   1 = CUBIC_SPLINE_DJS
+  #   2 = QUINTIC_SPLINE_DJS
+  #   3 = CUBIC_SPLINE_CJS
+  #   4 = QUINTIC_SPLINE_CJS
+  #   5 = CUBIC_SPLINE_DTS
+  #   6 = QUINTIC_SPLINE_DTS
+  # Motion Controller:
+  #   0 = NONE
+  #   1 = SIMPLE_CONTROLLER_JS
+  #   2 = COORDINATION_CONTROLLER_JS - The interpolation order (linear, cubic etc.) and the planner type in coordination
+  #                                    space can be chosen with the template arguments in the MotionPlanner.cpp.
+  #   3 = AUTOMATIC_SUPERVISORY_CONTROLLER
+  motionPlannerConfigs: # Adapt NUM_OF_PLANNERS in PlannerConfig.hpp accordingly.
+    - name: "MOVEIT_SIMPLE_CJS"
+      pathPlanner: 3
+      trajectoryPlanner: 4
+      motionController: 1
+    - name: "PTP_DTS"
+      pathPlanner: 4
+      trajectoryPlanner: 6
+      motionController: 3
+  # ---
+  baseInWorldTransform: # Needs to be identical to the values in the dual_move_test.launch.
+    - translation: [ 0.0, -0.475, 0.0 ] # [ x, y, z ] translation of robot base w.r.t. to world frame.
+      rotation: [ 0.0, 0.0, 1.57079632679 ] # [ roll, pitch, yaw ] rotation of robot base w.r.t. to world frame.
+    - translation: [ 0.0, 0.475, 0.0 ]
+      rotation: [ 0.0, 0.0, -1.57079632679 ]
+  # ---
+  allowedCollisionPairs:
+    - element1: "panda_1_link0"
+      element2: "Connection_Plate"
+    - element1: "panda_1_link1"
+      element2: "Connection_Plate"
+    - element1: "panda_2_link0"
+      element2: "Connection_Plate"
+    - element1: "panda_2_link1"
+      element2: "Connection_Plate"
+    - element1: "panda_1_link0"
+      element2: "Plate_1"
+    - element1: "panda_1_link1"
+      element2: "Plate_1"
+    - element1: "panda_2_link0"
+      element2: "Plate_2"
+    - element1: "panda_2_link1"
+      element2: "Plate_2"
+  allowedCollisionElement: [ "Dummy" ] # JUST AN EXAMPLE: DELETE THIS!
+  useSSV: false
+  # ---
+  distanceFlangeToTCP: 0.1884 # For FRANKA Hand: 0.1034.
+  home_1: [ 1.3, 0.0, 0.0, -1.57, 0.0, 1.57, 0.7853 ] # Need to fit the values in the panda.launch.
+  home_2: [ -1.3, 0.0, 0.0, -1.57, 0.0, 1.57, 0.7853 ] # Need to fit the values in the panda.launch.
+  thresholdTaskSpacePlanning: 0.1
+  maxCollFreeTaskSpaceDistance: 0.01
+  maxCollFreeConfigSpaceDistance: 0.0 # Set 0.0 to deactivate.
+  maxIkSolvingTime: 0.005
+  maxIkAttempts: 100
+  maxPathPlannerTime: 5.0
+  minWaypointCount: 2
+  simplifySolutions: true
+  maxJointAcceleration: [ 15.0, 7.5, 10.0, 12.5, 15.0, 20.0, 20.0 ] # [ 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2 ] # [ 15.0, 7.5, 10.0, 12.5, 15.0, 20.0, 20.0 ] # FRANKA # [ 3.75, 1.875, 2.5, 3.123, 3.75, 5.0, 5.0 ] # MoveIt! # [ 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4 ]
+  maxJointAngleLimit: [ 2.8973, 1.7628, 2.8973, -0.0698, 2.8973, 3.7525, 2.8973 ]
+  maxJointJerk: [ 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0 ] # [ 7500.0, 3750.0, 5000.0, 6250.0, 7500.0, 10000.0, 10000.0] # FRANKA
+  maxJointTorque: [ 87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0 ] # [ 87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0 ] # FRANKA
+  maxJointVelocity: [ 2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100 ] # [ 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3 ] # [ 2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100 ] # FRANKA & MoveIt! # [ 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5 ]
+  minJointAngleLimit: [ -2.8973, -1.7628, -2.8973, -3.0718, -2.8973, -0.0175, -2.8973 ]
+  maxTransVelTS: 1.7 # [m/s]
+  maxRotVelTS: 2.5 # [rad/s]
+  maxTransAccTS: 13.0 # [m/s2]
+  maxRotAccTS: 25.0 # [rad/s2]
+  maxTransJerkTS: 6500.0 # [m/s3]
+  maxRotJerkTS: 12500.0 # [rad/s3]
+  minSegmentDuration: 3.0
+  planningGroupPrefix: "panda" # Needs to be identical to the arm_id argument in the dual_arm_framework.launch.
+  planningLinkSuffix: "_link8"
+  thresholdCollisionAvoidance: 0.10
+  gainDriftCompensation: 40.0
+  volumetricErrorCompensation1: [0.0085, 0.0067, 0.0067, 0.007, -0.004, -0.0055, -0.004, -0.0057, -0.014, -0.0085, -0.014, -0.010] # [dx1, dx2, dx3, dx4, dy1, dy2, dy3, dy4, dz1, dz2, dz3, dz4]
+  volumetricErrorCompensation2: [0.0095, 0.0073, 0.0095, 0.0075, 0.0055, 0.007, 0.0, 0.0055, -0.014, -0.0073, -0.01, -0.007]

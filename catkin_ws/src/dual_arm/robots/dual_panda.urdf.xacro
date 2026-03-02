@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This file was generated with the MoveIt! Setup Assistant and was modified. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dual_panda">
+  <xacro:arg name="arm_id_1" default="robot_1" />
+  <xacro:arg name="arm_id_2" default="robot_2" />
+  <!-- Load the files for the arm and the hand. -->
+  <xacro:include filename="$(find dual_arm)/robots/panda_arm.xacro" />
+  <xacro:include filename="$(find dual_arm)/robots/hand.xacro"/>
+  <!-- Define the world link. -->
+  <link name="world" />
+  <!-- First arm. -->
+  <xacro:panda_arm arm_id="$(arg arm_id_1)" connected_to="world"  xyz="$(arg x_1) $(arg y_1) $(arg z_1)" rpy="$(arg roll_1) $(arg pitch_1) $(arg yaw_1)" safety_distance="0.03"/>
+  <xacro:hand arm_id="$(arg arm_id_1)" rpy="0 0 ${-pi/4}" connected_to="$(arg arm_id_1)_link8" safety_distance="0.01"/>
+  <!-- Second arm. -->
+  <xacro:panda_arm arm_id="$(arg arm_id_2)" connected_to="world"  xyz="$(arg x_2) $(arg y_2) $(arg z_2)" rpy="$(arg roll_2) $(arg pitch_2) $(arg yaw_2)" safety_distance="0.03"/>
+  <xacro:hand arm_id="$(arg arm_id_2)" rpy="0 0 ${-pi/4}" connected_to="$(arg arm_id_2)_link8" safety_distance="0.01"/>
+</robot>

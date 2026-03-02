@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>dual_arm</name>
+  <version>0.0.0</version>
+  <description>The dual_arm package is developed to control two FRANKA EMIKA robots.</description>
+  <maintainer email="jonas.wittmann@tum.de">Jonas Wittmann</maintainer>
+  <license>TODO</license>
+  <url type="website">https://gitlab.lrz.de/AM/m2a</url>
+  <!-- Dependencies can be catkin packages or system dependencies. -->
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>message_generation</build_depend>
+  <exec_depend>message_runtime</exec_depend>
+  <depend>franka_gazebo</depend>
+  <depend>gazebo_ros</depend>
+  <depend>geometry_msgs</depend>
+  <depend>moveit_core</depend>
+  <depend>moveit_planners_ompl</depend>
+  <depend>moveit_ros_planning_interface</depend>
+  <depend>roscpp</depend>
+  <depend>sensor_msgs</depend>
+  <!-- The export tag contains other, unspecified, tags. -->
+  <export>
+    <!-- Other tools can request additional information be placed here. -->
+    <gazebo_ros gazebo_model_path="${prefix}/models"/>
+    <gazebo_ros gazebo_media_path="${prefix}/worlds"/>
+  </export>
+</package>

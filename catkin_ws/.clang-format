@@ -1,0 +1,6 @@
+BasedOnStyle: WebKit
+Standard: Cpp11
+SortIncludes: true
+ColumnLimit: 120
+FixNamespaceComments: true # add comment at end
+SpaceBeforeCpp11BracedList: false

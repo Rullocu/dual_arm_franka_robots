@@ -1,0 +1,3 @@
+<launch>
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find process_control)/config/dual_arm.rviz" required="true" />
+</launch>

@@ -1,0 +1,7 @@
+## This service moves both grippers in parallel to a defined grasp width.
+float64[] width1  # Grasp width for robot 1 in [m]; empty if no motion desired.
+float64[] width2  # Grasp width for robot 2 in [m]; empty if no motion desired.
+float64 epsilon # Tolerated deviation in [m] when the actual grasped width is smaller/larger than the commanded one.
+bool open_gripper # Indicates that this is not to grasp an object but to open the grippers.
+---
+bool success

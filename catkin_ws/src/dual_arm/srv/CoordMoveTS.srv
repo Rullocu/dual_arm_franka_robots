@@ -1,0 +1,5 @@
+## This service call moves the two robots in parallel to defined task space goals.
+geometry_msgs/Pose[] waypoints1 # Desired waypoints for robot 1.
+geometry_msgs/Pose[] waypoints2 # Desired waypoints for robot 2.
+---
+bool success

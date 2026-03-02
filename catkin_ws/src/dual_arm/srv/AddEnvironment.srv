@@ -1,0 +1,5 @@
+## This service allows to add environment objects to the planning scene. The environment objects have to be defined
+## within yaml files which store the corresponding parameters on the ROS Parameter Server.
+std_msgs/String name # Name of the yaml file and the namespace on the ROS Parameter Server.
+geometry_msgs/Pose pose # Pose corresponding to the center of the element w.r.t. the robot's base frame.
+---

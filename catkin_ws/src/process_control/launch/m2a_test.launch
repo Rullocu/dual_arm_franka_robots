@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+
+<launch>
+
+    <arg name="simulation" default="true"/>
+    <arg name="gui" default="false"/>
+    <arg name="paused" default="true"/>
+
+    <!-- Platform Args-->
+    <arg name="localization" default="amcl"/>
+    <arg name="gamepad_autorepeat" default="false"/>
+    <arg name="mqtt" default="false"/>
+    <arg name="set_initial_position" default="true" if="$(arg simulation)"/>
+    <arg name="set_initial_position" default="false" unless="$(arg simulation)"/>
+
+    <arg name="world" default="fml_versuchshalle" unless="$(arg simulation)"/>
+    <arg name="world" default="mobile_dual_arm" if="$(arg simulation)"/>
+
+    <arg name="initial_pose_x" default="3"/>
+    <arg name="initial_pose_y" default="3"/>
+    <arg name="initial_pose_a" default="0"/>
+
+    <arg name="damperjoy" default="false"/>
+
+    <include file="$(find dual_arm)/launch/dual_arm_framework.launch">
+        <arg name="simulation" value="$(arg simulation)"/>
+        <arg name="world" value="$(arg world)"/>
+        <arg name="y_1" value="-0.475" />
+        <arg name="yaw_1" value="1.57079632679" />
+        <arg name="y_2" value="0.475" />
+        <arg name="yaw_2" value="-1.57079632679" />
+    </include>
+    <!-- Load environment models. -->
+    <rosparam file="$(find dual_arm)/config/laboratory.yaml" ns="dual_arm"/>
+    <rosparam file="$(find dual_arm)/config/collision_spheres.yaml" ns="dual_arm"/>
+    <rosparam file="$(find dual_arm)/config/gearbox_storage_grasping_poses.yaml" ns="dual_arm"/>
+
+    <include file="$(find process_control)/launch/m2a_platform.launch">
+        <arg name="localization" value="$(arg localization)" />
+        <arg name="simulation" value="$(arg simulation)" />
+        <arg name="gamepad_autorepeat" value="$(arg gamepad_autorepeat)" />
+        <arg name="mqtt" value="$(arg mqtt)" />
+        <arg name="set_initial_position" value="$(arg set_initial_position)" />
+        <arg name="world" value="$(arg world)" />
+        <arg name="initial_pose_x" value="$(arg initial_pose_x)" />
+        <arg name="initial_pose_y" value="$(arg initial_pose_y)" />
+        <arg name="initial_pose_a" value="$(arg initial_pose_a)" />
+        <arg name="damperjoy" value="$(arg damperjoy)" />
+    </include>
+    <!--<include unless="$(arg simulation)" file="$(find tugger_train_bringup)/launch/people_detection_and_tracking/people_detection_and_tracking_pipeline.launch" />
+    <include if="$(arg simulation)" file="$(find tugger_train_bringup)/launch/people_detection_and_tracking/srl_nearest_neighbor_tracker.launch" />-->
+    <!-- <node name="rviz" pkg="rviz" type="rviz" required="true" args="-d $(find dual_arm)/config/rviz_config.rviz"/> -->
+    <!--<include if="$(eval safety_approach == 'online_verification')" file="$(find tugger_train_bringup)/launch/safety/online_verification.launch">
+        <arg name="world" value="$(arg world)"/>
+    </include> -->
+    <node name="rviz_arms" pkg="rviz" type="rviz" required="true" args="-d $(find dual_arm)/config/rviz_config.rviz"/>
+    
+    <arg name="rvizversion" default="tugger_train" />
+    <arg name="rvizconfig" default="$(find tugger_train_bringup)/rviz/$(arg rvizversion).rviz" />
+    <node name="rviz_base" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" required="true" />
+
+    <node pkg="process_control" name="milestone_demo" type="milestone_demo.py" output="screen"/>
+    
+</launch>

@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<!-- This file follows the logic of the fci_example_gazebo.launch and the franka_gazebo/launch/panda.launch files. I.e.
+it loads the world and the two robots. In addition to that, it adds the initialization service call (see below). -->
+<launch>
+    <!-- Load the two robots as two separate robots in Gazebo with the gazebo_ros robot_model_spawner. One could also
+    load the two robots as one combined Gazebo robot with twice the amount of DoFs. However, loading them as separate
+    robots allows to control them separately as it is also the case for the real robots. -->
+    <arg name="arm_id_1" default="robot_1" />
+    <arg name="arm_id_2" default="robot_2" />
+    <!-- Relative pose of the first robot w.r.t. the mobile base frame. -->
+    <arg name="x_1"           default="0"     doc="How far forward to place the base of the robot in [m]?" />
+    <arg name="y_1"           default="0"     doc="How far leftwards to place the base of the robot in [m]?" />
+    <arg name="z_1"           default="0"     doc="How far upwards to place the base of the robot in [m]?" />
+    <arg name="roll_1"        default="0"     doc="How much to rotate the base of the robot around its X-axis in [rad]?" />
+    <arg name="pitch_1"       default="0"     doc="How much to rotate the base of the robot around its Y-axis in [rad]?" />
+    <arg name="yaw_1"         default="0"     doc="How much to rotate the base of the robot around its Z-axis in [rad]?" />
+    <!-- Relative pose of the second robot w.r.t. the mobile base frame. -->
+    <arg name="x_2"           default="0"     doc="How far forward to place the base of the robot in [m]?" />
+    <arg name="y_2"           default="0"     doc="How far leftwards to place the base of the robot in [m]?" />
+    <arg name="z_2"           default="0"     doc="How far upwards to place the base of the robot in [m]?" />
+    <arg name="roll_2"        default="0"     doc="How much to rotate the base of the robot around its X-axis in [rad]?" />
+    <arg name="pitch_2"       default="0"     doc="How much to rotate the base of the robot around its Y-axis in [rad]?" />
+    <arg name="yaw_2"         default="0"     doc="How much to rotate the base of the robot around its Z-axis in [rad]?" />
+    <!-- World in which the robot will operate in simulation. -->
+    <arg name="world" default="empty_with_plugin"/>
+    <!-- It is necessary to start the simulation paused for initialization reasons. -->
+    <arg name="paused" default="true" doc="Should the simulation directly be stopped at 0s?" />
+    <group ns="/dual_arm/$(arg arm_id_1)">
+        <include file="$(find dual_arm)/launch/panda.launch">
+            <arg name="arm_id"     value="$(arg arm_id_1)" />
+            <arg name="x"          value="$(arg x_1)" />
+            <arg name="y"          value="$(arg y_1)" />
+            <arg name="z"          value="$(arg z_1)" />
+            <arg name="roll"       value="$(arg roll_1)" />
+            <arg name="pitch"      value="$(arg pitch_1)" />
+            <arg name="yaw"        value="$(arg yaw_1)" />
+            <arg name="paused"     value="$(arg paused)" />
+        </include>
+    </group>
+    <group ns="$(arg arm_id_2)">
+        <include file="$(find dual_arm)/launch/panda.launch">
+            <arg name="arm_id"     value="$(arg arm_id_2)" />
+            <arg name="x"          value="$(arg x_2)" />
+            <arg name="y"          value="$(arg y_2)" />
+            <arg name="z"          value="$(arg z_2)" />
+            <arg name="roll"       value="$(arg roll_2)" />
+            <arg name="pitch"      value="$(arg pitch_2)" />
+            <arg name="yaw"        value="$(arg yaw_2)" />
+            <arg name="paused"     value="$(arg paused)" />
+        </include>
+    </group>
+    <!-- Load the world file with the Gazebo World plugin that controls both robots. -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch" >
+        <!-- Start paused, simulation will be started, when both robots were loaded. -->
+        <arg name="paused" value="true" />
+        <arg name="use_sim_time" value="true"/>
+        <!-- Load custom world that includes the world plugin. -->
+        <arg name="world_name" value="$(find dual_arm)/worlds/$(arg world)/gazebo.world"/>
+    </include>
+</launch>

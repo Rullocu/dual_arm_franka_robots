@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 2.8.2)
+
+project(broccoli-download NONE)
+include(ExternalProject)
+
+ExternalProject_Add(
+    broccoli
+    GIT_REPOSITORY      https://gitlab.lrz.de/AM/broccoli.git
+    GIT_TAG             origin/sparco # cd catkin_ws/build/am_planner | make update-broccoli
+    PREFIX              "${CMAKE_BINARY_DIR}/broccoli"
+    INSTALL_DIR         "${CMAKE_BINARY_DIR}/broccoli"
+    CMAKE_ARGS          "-DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>"
+    TEST_COMMAND        ""
+    UPDATE_DISCONNECTED 1
+    STEP_TARGETS        update
+)

@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<!-- This file is copied from https://github.com/arpg/Gazebo/blob/master/worlds/empty.world and modified. -->
+<!-- Note, that we need to include a world plugin to simulate both robots in parallel. Another option would be to
+     use gazebo model plugins. However, the latter would not allow to include one instance of a motion planning frame-
+     work (with context etc.) for both robots. -->
+<sdf version="1.5">
+    <world name="default">
+        <!-- A global light source -->
+        <include>
+            <uri>model://sun</uri>
+        </include>
+        <!-- A ground plane -->
+        <include>
+            <uri>model://ground_plane</uri>
+        </include>
+        <!-- Custom world plugin to simulate the robots. -->
+        <plugin name="gazebo_world_plugin" filename="libgazebo_robot_plugin_library.so"/>
+    </world>
+</sdf>

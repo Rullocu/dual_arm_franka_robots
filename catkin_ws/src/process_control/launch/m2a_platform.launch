@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+
+<launch>
+    <arg name="simulation" default="false"/>
+    <arg name="gui" default="false"/>
+    <arg name="paused" default="true"/>
+
+    <arg name="localization" default="amcl"/>
+    <arg name="gamepad_autorepeat" default="false"/>
+    <arg name="mqtt" default="false"/>
+    <arg name="set_initial_position" default="true" if="$(arg simulation)"/>
+    <arg name="set_initial_position" default="false" unless="$(arg simulation)"/>
+
+    <arg name="world" default="fml_versuchshalle" unless="$(arg simulation)"/>
+    <arg name="world" default="generated_new" if="$(arg simulation)"/>
+
+    <arg name="initial_pose_x" default="0"/>
+    <arg name="initial_pose_y" default="0"/>
+    <arg name="initial_pose_a" default="0"/>
+
+    <arg name="damperjoy" default="false"/>
+
+    <!--<arg name="safety_approach" default="online_verification"/>-->
+
+
+    <include unless="$(arg simulation)" file="$(find tugger_train_bringup)/launch/hardware/hardware.launch">
+            <!--<arg name="bypass_safety" value="$(eval safety_approach == 'disabled')"/>-->
+    </include>
+
+
+    <include file="$(find tugger_train_bringup)/launch/navigation/navigation.launch">
+        <arg name="gamepad_autorepeat" value="$(arg gamepad_autorepeat)" />
+        <arg name="localization" value="$(arg localization)" />
+        <arg name="world" value="$(arg world)" />
+        <arg name="mqtt" value="$(arg mqtt)"/>
+        <arg name="set_initial_position" value="$(arg set_initial_position)"/>
+        <arg name="initial_pose_x" value="$(arg initial_pose_x)"/>
+        <arg name="initial_pose_y" value="$(arg initial_pose_y)"/>
+        <arg name="initial_pose_a" value="$(arg initial_pose_a)"/>
+        <arg name="damperjoy" value="$(arg damperjoy)"/>
+    </include>
+
+    <include file="$(find tugger_train_bringup)/launch/robot_description.launch" if="$(arg simulation)"/>
+    <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" args="-urdf -model robot -param robot_description -x $(arg initial_pose_x) -y $(arg initial_pose_y) -Y $(arg initial_pose_a)" respawn="false" output="screen" if="$(arg simulation)">
+        <remap from="/gazebo/spawn_urdf_model" to="/dual_arm/gazebo/spawn_urdf_model"/>
+    </node>
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+
+    <!--<include unless="$(arg simulation)" file="$(find tugger_train_bringup)/launch/people_detection_and_tracking/people_detection_and_tracking_pipeline.launch" />
+    <include if="$(arg simulation)" file="$(find tugger_train_bringup)/launch/people_detection_and_tracking/srl_nearest_neighbor_tracker.launch" />-->
+
+    <!--<include if="$(eval safety_approach == 'online_verification')" file="$(find tugger_train_bringup)/launch/safety/online_verification.launch">
+        <arg name="world" value="$(arg world)"/>
+    </include> -->
+    
+    
+</launch>

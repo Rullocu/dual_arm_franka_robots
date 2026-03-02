@@ -1,0 +1,54 @@
+# This file describes the grasping and dropping poses of the 21 gearbox parts.
+# The grasping poses are w.r.t to the frame of the storage, which is at the center point of the storage.
+# The dropping poses are w.r.t to the frame of the KLT box, which is at the center point of the KLT6150.
+#
+# The 21 gearbox parts include three bases, six shafts, six bolts and six gears which have to be assembled to three
+# individual gearboxes. The storage size, which is a plate, are: width = 0.32 m, length = 0.44 m, thickness = 0.018 m.
+#
+# All 21 gearbox parts are placed on top of the storage so their z coordinates have to be at least 0.027 m, i.e. the
+# thickness of the storage plate (0.018 m) plus the distance from finger edge to TCP (0.009 m).
+# Note that no orientation of grasping poses is given as this is assumed to be perpendicular.
+
+base_positions:
+  - [ -0.105, -0.136, 0.027 ] # [ x, y, z ]
+  - [ -0.105, 0.0, 0.027 ]
+  - [ -0.105, 0.136, 0.027 ]
+shaft_positions:
+  - [ 0.0, -0.17, 0.027 ]
+  - [ 0.0, -0.102, 0.027 ]
+  - [ 0.0, -0.034, 0.027 ]
+  - [ 0.0, 0.034, 0.027 ]
+  - [ 0.0, 0.102, 0.027 ]
+  - [ 0.0, 0.17, 0.027 ]
+bolt_positions:
+  - [ 0.06, -0.17, 0.027 ]
+  - [ 0.06, -0.102, 0.027 ]
+  - [ 0.06, -0.034, 0.027 ]
+  - [ 0.06, 0.034, 0.027 ]
+  - [ 0.06, 0.102, 0.027 ]
+  - [ 0.06, 0.17, 0.027 ]
+gear_positions:
+  - [ 0.12, -0.17, 0.047 ]
+  - [ 0.12, -0.102, 0.047 ]
+  - [ 0.12,  -0.034, 0.047 ]
+  - [ 0.12, 0.034, 0.047 ]
+  - [ 0.12, 0.102, 0.047 ]
+  - [ 0.12, 0.17, 0.047 ]
+base_drop_positions:
+  - [ 0.12, -0.19, 0.20 ]
+  - [ 0.12, 0.05, 0.20 ]
+shaft_drop_positions:
+  - [ -0.029, -0.19, 0.20 ]
+  - [ 0.029, -0.19, 0.20 ]
+  - [ -0.029, 0.05, 0.20 ]
+  - [ 0.029, 0.05, 0.20 ]
+bolt_drop_positions:
+  - [ -0.029, -0.05, 0.20 ]
+  - [ 0.029, -0.05, 0.20 ]
+  - [ -0.029, 0.19, 0.20 ]
+  - [ 0.029, 0.19, 0.20 ]
+gear_drop_positions:
+  - [ -0.12, -0.19, 0.20]
+  - [ -0.12, -0.05, 0.20]
+  - [ -0.12, 0.05, 0.20]
+  - [ -0.12, 0.19, 0.20]

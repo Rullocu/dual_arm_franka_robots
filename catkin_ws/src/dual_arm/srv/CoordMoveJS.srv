@@ -1,0 +1,5 @@
+## This service call moves the two robots in parallel to defined configuration space goals.
+sensor_msgs/JointState[] waypoints1 # Desired waypoints for robot 1.
+sensor_msgs/JointState[] waypoints2 # Desired waypoints for robot 2.
+---
+bool success

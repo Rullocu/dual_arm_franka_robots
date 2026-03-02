@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<launch>
+    <!-- Simulation or real robot? -->
+    <arg name="simulation" default="true" />
+    <!-- Load environment models and grasping poses. -->
+    <rosparam file="$(find dual_arm)/config/static_environments.yaml" ns="dual_arm"/>
+    <rosparam file="$(find dual_arm)/config/collision_spheres.yaml" ns="dual_arm"/>
+    <rosparam file="$(find dual_arm)/config/gearbox_storage_grasping_poses.yaml" ns="dual_arm"/>
+    <!-- Load the dual arm planning framework and the robots. -->
+    <include file="$(find dual_arm)/launch/dual_arm_framework.launch">
+        <arg name="world" value="am_laboratory"/>
+        <arg name="simulation" value="$(arg simulation)"/>
+        <arg name="y_1" value="-0.475" />
+        <arg name="yaw_1" value="1.57079632679" />
+        <arg name="y_2" value="0.475" />
+        <arg name="yaw_2" value="-1.57079632679" />
+    </include>
+    <!-- Use RViz for visualization in the global namespace. -->
+    <node name="rviz" pkg="rviz" type="rviz" required="true" args="-d $(find dual_arm)/config/rviz_config.rviz"/>
+    <!-- Starts the example app. -->
+    <node pkg="dual_arm" name="milestone_demo_grasp_drop" type="milestone_demo_grasp_drop" output="screen"/>
+</launch>

@@ -1,0 +1,134 @@
+<?xml version="1.0" ?>
+<launch>
+    <!-- Simulation or real robot? -->
+    <arg name="simulation" default="true" />
+
+    <!-- Used as identifier for the robots. When multiple robots are used, the identifiers are the arm_id with a
+    suffix "_1", "_2" etc. For instance: "panda_3" for the third robot. -->
+    <arg name="arm_id" default="panda" />
+
+    <!-- Relative pose of the first robot w.r.t. the mobile base frame. -->
+    <arg name="x_1"           default="0"     doc="How far forward to place the base of the robot in [m]?" />
+    <arg name="y_1"           default="0"     doc="How far leftwards to place the base of the robot in [m]?" />
+    <arg name="z_1"           default="0"     doc="How far upwards to place the base of the robot in [m]?" />
+    <arg name="roll_1"        default="0"     doc="How much to rotate the base of the robot around its X-axis in [rad]?" />
+    <arg name="pitch_1"       default="0"     doc="How much to rotate the base of the robot around its Y-axis in [rad]?" />
+    <arg name="yaw_1"         default="0"     doc="How much to rotate the base of the robot around its Z-axis in [rad]?" />
+    <!-- Relative pose of the second robot w.r.t. the mobile base frame. -->
+    <arg name="x_2"           default="0"     doc="How far forward to place the base of the robot in [m]?" />
+    <arg name="y_2"           default="0"     doc="How far leftwards to place the base of the robot in [m]?" />
+    <arg name="z_2"           default="0"     doc="How far upwards to place the base of the robot in [m]?" />
+    <arg name="roll_2"        default="0"     doc="How much to rotate the base of the robot around its X-axis in [rad]?" />
+    <arg name="pitch_2"       default="0"     doc="How much to rotate the base of the robot around its Y-axis in [rad]?" />
+    <arg name="yaw_2"         default="0"     doc="How much to rotate the base of the robot around its Z-axis in [rad]?" />
+
+    <!-- World in which the robot will operate in simulation. -->
+    <arg name="world" default="empty_with_plugin"/>
+
+    <!-- Load the parameters and nodes for the dual_arm framework in the dual_arm namespace. -->
+    <group ns="/dual_arm/">
+        <!-- Load a single arm FRANKA EMIKA robot description for the RobotModelContainer. I.e., this FRANKA EMIKA robot
+        description is used to compute kinematics AND DYNAMICS. As we also want to compute dynamics (in case of simulation)
+        with this model, we need to load it with the gazebo parameter set to true: gazebo:=true. -->
+        <!-- Load universal robot description format (URDF) -->
+        <param name="single_robot_description"
+            command="xacro $(find dual_arm)/robots/single_panda.urdf.xacro gazebo:=true hand:=true arm_id:=$(arg arm_id) collision:=true"/>
+        <!-- The semantic description that corresponds to the URDF -->
+        <param name="single_robot_description_semantic"
+            command="$(find xacro)/xacro $(find dual_arm)/config/single_panda.srdf.xacro arm_id:=$(arg arm_id)" />
+
+        <!-- Load a dual arm FRANKA EMIKA robot description, i.e. one URDF with two robots. This is used for the planning
+        scene. Note that the EnvironmentModelContainer uses the PlanningScene for collision computations. However, the
+        PlanningScene does not allow for multiple robots. Therefore, we also need a URDF that combines both robots. The
+        PlanningScene is also published an visualized in RViz. -->
+        <!-- Load universal robot description format (URDF) -->
+        <param name="dual_robot_description"
+            command="xacro $(find dual_arm)/robots/dual_panda.urdf.xacro
+                                                        arm_id_1:=$(arg arm_id)_1 arm_id_2:=$(arg arm_id)_2
+                                                        x_1:=$(arg x_1) y_1:=$(arg y_1) z_1:=$(arg z_1)
+                                                        roll_1:=$(arg roll_1) pitch_1:=$(arg pitch_1) yaw_1:=$(arg yaw_1)
+                                                        x_2:=$(arg x_2) y_2:=$(arg y_2) z_2:=$(arg z_2)
+                                                        roll_2:=$(arg roll_2) pitch_2:=$(arg pitch_2) yaw_2:=$(arg yaw_2)"/>
+        <!-- The semantic description that corresponds to the URDF -->
+        <param name="dual_robot_description_semantic"
+            command="$(find xacro)/xacro $(find dual_arm)/config/dual_panda.srdf.xacro arm_id_1:=$(arg arm_id)_1 arm_id_2:=$(arg arm_id)_2" />
+
+        <!-- Load the configuration of the motion planner. -->
+        <rosparam file="$(find dual_arm)/config/planner_config.yaml" />
+
+        <!-- Load simulation environment, if selected. -->
+        <include file="$(find dual_arm)/launch/dual_arm_gazebo.launch" if="$(arg simulation)" >
+            <arg name="paused" value="true" />
+            <arg name="arm_id_1" value="$(arg arm_id)_1" />
+            <arg name="arm_id_2" value="$(arg arm_id)_2" />
+            <arg name="x_1" value="$(arg x_1)" />
+            <arg name="y_1" value="$(arg y_1)" />
+            <arg name="z_1" value="$(arg z_1)" />
+            <arg name="roll_1" value="$(arg roll_1)" />
+            <arg name="pitch_1" value="$(arg pitch_1)" />
+            <arg name="yaw_1" value="$(arg yaw_1)" />
+            <arg name="x_2" value="$(arg x_2)" />
+            <arg name="y_2" value="$(arg y_2)" />
+            <arg name="z_2" value="$(arg z_2)" />
+            <arg name="roll_2" value="$(arg roll_2)" />
+            <arg name="pitch_2" value="$(arg pitch_2)" />
+            <arg name="yaw_2" value="$(arg yaw_2)" />
+            <arg name="world" value="$(arg world)" />
+        </include>
+        <!-- Load real robot node, if selected. -->
+        <node pkg="dual_arm" name="real_robot_control_node" type="real_robot_control_node" args="172.16.0.2 172.16.1.2" output="screen" if="$(eval not arg('simulation'))"/>
+
+        <!-- Load the planning and kinematic parameters required by MoveIt! planners. These calls are normally part of
+        the panda_moveit_config/launch/planning_context.launch normally. BE CAREFUL WITH THE NAMESPACES IN THE
+        FOLLOWING. WRONG NAMESPACES WILL NOT RESULT IN ERRORS, HOWEVER, THE PARAMETERS WILL NOT BE SET. -->
+
+        <!-- Kinematics: The kinematics are only computed for a generic single FRANKA EMIKA robot. For instance, there
+        is no dedicated IK solver for a dual arm robot. Instead, the two arms each use the same kinematics solver. Thus,
+        the kinematics.yaml only has to be loaded once in the dual_arm namespace with the general arm_id. MAKE SURE THAT
+        THE NAMESPACE AND THE ROBOTNAME FIT THE PLANNINGROUP IN THE SINGLE ROBOT MODEL IN THE ROBOTMODELCONTAINER. -->
+        <group ns="/dual_arm/">
+            <arg name="robot_name" value="$(arg arm_id)" />
+            <rosparam command="load" file="$(find dual_arm)/config/kinematics.yaml" subst_value="true"/>
+        </group>
+        <!-- Joint Limits: The joint limits have to be specified for all joint names in the various planninig groups.
+        The only joint names that exist are $(arg arm_id)_2_link6 etc. For instance, there is no joint named
+        $(arg arm_id)_12_link6. Instead, the dual arm robot is a sum of two single robots. See the
+        dual_panda.srdf.xacro. However, in MoveIt! 1, the robot_model_loader.cpp is searching for defined joint limits
+        with the following global name:
+        rdf_loader_->getRobotDescription() + "_planning/joint_limits/" + joint_limit[joint_id].joint_name + "/", e.g.
+        dual_arm/single_robot_description_planning/joint_limits/pand_2_joint4.
+        Therefore, we need to define the joint limits in the namespaces /dual_arm/single_robot_description_planning and
+        /dual_arm/dual_robot_description_planning. -->
+        <group ns="single_robot_description_planning">
+            <arg name="robot_name" value="$(arg arm_id)_1" />
+            <rosparam command="load" file="$(find dual_arm)/config/joint_limits.yaml" subst_value="true"/>
+        </group>
+        <group ns="single_robot_description_planning">
+            <arg name="robot_name" value="$(arg arm_id)_2" />
+            <rosparam command="load" file="$(find dual_arm)/config/joint_limits.yaml" subst_value="true"/>
+        </group>
+        <group ns="dual_robot_description_planning">
+            <arg name="robot_name" value="$(arg arm_id)_1" />
+            <rosparam command="load" file="$(find dual_arm)/config/joint_limits.yaml" subst_value="true"/>
+        </group>
+        <group ns="dual_robot_description_planning">
+            <arg name="robot_name" value="$(arg arm_id)_2" />
+            <rosparam command="load" file="$(find dual_arm)/config/joint_limits.yaml" subst_value="true"/>
+        </group>
+        <!-- Planning: The OMPL planning parameters are set in the MoveItPlannerJS.hpp. Each planner has its own
+        namespace, e.g. /dual_arm/panda_1/, and the parameters have to be set in this namespace. MAKE SURE THAT THE
+        ABSOLUTE NAMESPACE OF THE OMPL PARAMETERS FIT THOSE USED IN THE MoveItPlannerJS.hpp. -->
+        <group ns="$(arg arm_id)_1">
+            <arg name="robot_name" value="$(arg arm_id)_1" />
+            <rosparam command="load" file="$(find dual_arm)/config/ompl_planning.yaml" subst_value="true"/>
+        </group>
+        <group ns="$(arg arm_id)_2">
+            <arg name="robot_name" value="$(arg arm_id)_2" />
+            <rosparam command="load" file="$(find dual_arm)/config/ompl_planning.yaml" subst_value="true"/>
+        </group>
+        <group ns="$(arg arm_id)_12">
+            <arg name="robot_name" value="$(arg arm_id)_12" />
+            <rosparam command="load" file="$(find dual_arm)/config/ompl_planning.yaml" subst_value="true"/>
+        </group>
+    </group>
+</launch>

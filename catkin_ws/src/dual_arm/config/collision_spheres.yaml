@@ -1,0 +1,47 @@
+# This file defines three spheres as collision objects in the environment.
+# See static_environments.yaml for more information on the parameters.
+# WARNING: Always make the dimension, position and orientation values specifically doubles, not integers. E.g. 3.0!
+#
+collision_spheres:
+  - id: "sphere_1"
+    shapes:
+      - type: 1
+        dimension:
+          - 0.1
+        position:
+          - 0.45
+          - 0.35
+          - 0.7
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "sphere_2"
+    shapes:
+      - type: 1
+        dimension:
+          - 0.1
+        position:
+          - 0.45
+          - -0.35
+          - 0.7
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "sphere_3"
+    shapes:
+      - type: 1
+        dimension:
+          - 0.1
+        position:
+          - 0.25
+          - 0.0
+          - 0.95
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0

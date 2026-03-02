@@ -1,0 +1,229 @@
+# This file defines the static environments which consist of several objects. Each object consists of several
+# simplified geometries, i.e. shapes. Currently spheres, cylinders and boxes are available as shapes. Depending on the
+# chosen shape the corresponding dimensions have to be chosen, e.g. radius or length.
+#
+# Parameters of the objects:
+#   - id:              Name of the object. Will also be stored within the data structure of the MoveIt! PlanningScene.
+#   - shapes:          XML data structure describing the different shapes. See following comments.
+#
+# Parameters of the shapes:
+#   - type: Can either be 1 for SPHERE, 2 for CYLINDER or 3 for BOX.
+#   - dimension: Depending on the type. Sphere: radius | Cylinder: length, radius | Box: x,y,z.
+#   - position: x, y, z coordinates of the origin of the shape.
+#   - orientation: Quaternion defining the orientation of the shape in the order w, x, y, z.
+#
+# WARNING: Always make the dimension, position and orientation values specifically doubles, not integers. E.g. 3.0!
+#
+# This file defines the static environment which consists of several objects. Each object consists of several
+# simplified geometries, i.e. shapes. Currently spheres, cylinders and boxes are available as shapes. Depending on the
+# chosen shape the corresponding dimensions have to be chosen, e.g. radius or length.
+#
+# Parameters of the objects:
+#   - id:              Name of the object. Will also be stored within the data structure of the MoveIt! PlanningScene.
+#   - shapes:          XML data structure describing the different shapes. See following comments.
+#
+# Parameters of the shapes:
+#   - type: Can either be 1 for SPHERE, 2 for CYLINDER or 3 for BOX.
+#   - dimension: Depending on the type. Sphere: radius | Cylinder: length, radius | Box: x,y,z.
+#   - position: x, y, z coordinates of the origin of the shape.
+#   - orientation: Quaternion defining the orientation of the shape in the order w, x, y, z.
+#
+# WARNING: Always make the dimension, position and orientation values specifically doubles, not integers. E.g. 3.0!
+
+# Table with storage.
+table_storage:
+  - id: "KLT_Box" # KLT Ladungstraeger.
+    shapes:
+      - type: 3
+        dimension:
+          - 0.40
+          - 0.60
+          - 0.15
+        position:
+          - 0.0
+          - 0.0
+          - 0.060
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "Plate_1" # Plate connecting robot 1 to the table.
+    shapes:
+      - type: 3
+        dimension:
+          - 0.26
+          - 0.36
+          - 0.015
+        position:
+          - 0.0
+          - -0.5
+          - -0.0075
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "Plate_2" # Plate connecting robot 2 to the table.
+    shapes:
+      - type: 3
+        dimension:
+          - 0.26
+          - 0.36
+          - 0.015
+        position:
+          - 0.0
+          - 0.5
+          - -0.0075
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "Storage" # The storage with gearbox parts.
+    shapes:
+      - type: 3
+        dimension:
+          - 0.32
+          - 0.44
+          - 0.077
+        position:
+          - -0.49
+          - 0.0
+          - 0.0235
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "Camera_Computer" # The robominds camera computer.
+    shapes:
+      - type: 3
+        dimension:
+          - 0.225
+          - 0.26
+          - 0.13
+        position:
+          - -0.616
+          - 0.6845
+          - 0.050
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "Controller_Box" # The box with the two FRANKA EMIKA Controllers.
+    shapes:
+      - type: 3
+        dimension:
+          - 0.358
+          - 0.256
+          - 0.54
+        position:
+          - -0.5725
+          - -0.586
+          - 0.255
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "Connection_Plate" # The connection plate between the mobile base and the robots.
+    shapes:
+      - type: 3
+        dimension:
+          - 1.0
+          - 1.7
+          - 0.018
+        position:
+          - -0.34
+          - 0.0
+          - -0.024
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+
+# Empty table.
+table_empty:
+  - id: "Plate_1" # Plate connecting robot 1 to the table.
+    shapes:
+      - type: 3
+        dimension:
+          - 0.26
+          - 0.36
+          - 0.015
+        position:
+          - 0.0
+          - -0.5
+          - -0.0075
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "Plate_2" # Plate connecting robot 2 to the table.
+    shapes:
+      - type: 3
+        dimension:
+          - 0.26
+          - 0.36
+          - 0.015
+        position:
+          - 0.0
+          - 0.5
+          - -0.0075
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "Camera_Computer" # The robominds camera computer.
+    shapes:
+      - type: 3
+        dimension:
+          - 0.225
+          - 0.26
+          - 0.13
+        position:
+          - -0.616
+          - 0.6845
+          - 0.050
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "Controller_Box" # The box with the two FRANKA EMIKA Controllers.
+    shapes:
+      - type: 3
+        dimension:
+          - 0.358
+          - 0.256
+          - 0.54
+        position:
+          - -0.5725
+          - -0.586
+          - 0.255
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0
+  - id: "Connection_Plate" # The connection plate between the mobile base and the robots.
+    shapes:
+      - type: 3
+        dimension:
+          - 1.0
+          - 1.7
+          - 0.018
+        position:
+          - -0.34
+          - 0.0
+          - -0.024
+        orientation:
+          - 1.0
+          - 0.0
+          - 0.0
+          - 0.0

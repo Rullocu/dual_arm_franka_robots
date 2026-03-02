@@ -1,0 +1,21 @@
+# Defines all source files for the dual_arm_library.
+set(DUAL_ARM_LIBRARY_SOURCE_FILES
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/context/Context.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/context/ContextManager.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/context/container/ContextContainer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/context/container/EnvironmentModelContainer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/context/container/LoggingDataContainer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/context/container/PlanningSceneContainer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/context/container/RobotDataContainer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/context/container/RobotModelContainer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/context/container/SSVSceneContainer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/environment/GeometricShapeToSSVConverter.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/environment/SSVLine.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/environment/StateValidityChecker.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/controller/specific/AutomaticSupervisoryController.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/controller/specific/SimpleControllerJS.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/motion_framework/MotionFramework.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/motion_planner/MotionPlanner.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/path_planner/specific/PtpPlannerTS.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/utils/utility_functions.cpp
+)
